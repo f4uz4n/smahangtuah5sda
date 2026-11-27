@@ -1,0 +1,13 @@
+# Rahasia dan data lokal
+wp-config.php
+*.sql
+.private/
+
+# Cache dan log
+wp-content/cache/
+wp-content/upgrade/
+wp-content/wflogs/
+*.log
+
+# Melebihi batas unggah GitHub (100 MB)
+wp-content/uploads/2026/05/IMG_4161.mov

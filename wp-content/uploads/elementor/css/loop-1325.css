@@ -1,0 +1,31 @@
+.elementor-1325 .elementor-element.elementor-element-8e7875f{--display:flex;--min-height:440px;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--gap:15px 15px;--row-gap:15px;--column-gap:15px;--border-radius:20px 20px 20px 20px;--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}.elementor-1325 .elementor-element.elementor-element-8e7875f:not(.elementor-motion-effects-element-type-background), .elementor-1325 .elementor-element.elementor-element-8e7875f > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:#FFFFFF;}.elementor-widget-theme-post-featured-image .widget-image-caption{color:var( --e-global-color-text );font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-weight:var( --e-global-typography-text-font-weight );}.elementor-1325 .elementor-element.elementor-element-61ea7728 img{width:100%;height:200px;object-fit:cover;object-position:center center;border-radius:15px 15px 15px 15px;}.elementor-widget-theme-post-title .elementor-heading-title{font-family:var( --e-global-typography-primary-font-family ), Sans-serif;font-weight:var( --e-global-typography-primary-font-weight );color:var( --e-global-color-primary );}.elementor-1325 .elementor-element.elementor-element-4bb4ebed .elementor-heading-title{font-family:"Poppins", Sans-serif;font-size:24px;font-weight:700;color:#0A2E73;}.elementor-widget-theme-post-excerpt{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-1325 .elementor-element.elementor-element-6a26ec6e{margin:0px 0px calc(var(--kit-widget-spacing, 0px) + 0px) 0px;padding:0px 0px 0px 0px;color:#000000;}.elementor-widget-button .elementor-button{background-color:var( --e-global-color-accent );font-family:var( --e-global-typography-accent-font-family ), Sans-serif;font-weight:var( --e-global-typography-accent-font-weight );}.elementor-1325 .elementor-element.elementor-element-1b16342 .elementor-button{background-color:#FFFFFF;fill:#038DEB;color:#038DEB;}.elementor-1325 .elementor-element.elementor-element-1b16342{margin:0px 0px calc(var(--kit-widget-spacing, 0px) + 0px) 0px;padding:0px 0px 0px 0px;}.elementor-1325 .elementor-element.elementor-element-1b16342 .elementor-button-content-wrapper{flex-direction:row-reverse;}/* Start custom CSS for container, class: .elementor-element-8e7875f *//* =================================
+   PROGRAM UNGGULAN - EQUAL HEIGHT
+   ================================= */
+
+.program-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Area isi card */
+.program-card .elementor-widget-wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Judul */
+.program-card .elementor-widget-post-title {
+    min-height: 58px;
+}
+
+/* Deskripsi */
+.program-card .elementor-widget-post-excerpt {
+    min-height: 84px;
+}
+
+/* Tombol selalu berada di bawah */
+.program-card .elementor-widget-button {
+    margin-top: auto;
+}/* End custom CSS */
