@@ -11,26 +11,48 @@ function smahatma_tanggal_id($timestamp = null) {
 	return wp_date('j', $timestamp) . ' ' . $bulan[$month - 1] . ' ' . wp_date('Y', $timestamp);
 }
 
-function smahatma_info_sekolah_shortcode() {
+function smahatma_category_posts_html($slug, $empty_html) {
+	$term = get_category_by_slug($slug);
+	if (!$term) {
+		return $empty_html;
+	}
 	$q = new WP_Query(array(
-		'category_name' => 'info-sekolah',
+		'cat' => (int) $term->term_id,
 		'posts_per_page' => 12,
 		'post_status' => 'publish',
 		'ignore_sticky_posts' => true,
 	));
 	if (!$q->have_posts()) {
-		return '<div class="info-kosong"><p>Belum ada pengumuman yang dipublikasikan.</p><p>Informasi kegiatan terbaru dapat dilihat di halaman Berita.</p></div>';
+		return $empty_html;
 	}
-	$html = '<div class="info-list">';
+	$html = '<div class="arsip-list">';
 	while ($q->have_posts()) {
 		$q->the_post();
-		$html .= '<article class="info-item"><a href="' . esc_url(get_permalink()) . '"><h3>' . esc_html(get_the_title()) . '</h3><time datetime="' . esc_attr(get_the_date('c')) . '">' . esc_html(smahatma_tanggal_id()) . '</time></a></article>';
+		$raw = get_the_excerpt();
+		if ($raw === '') {
+			$raw = wp_strip_all_tags(get_the_content());
+		}
+		$image = get_the_post_thumbnail_url(get_the_ID(), 'large');
+		$html .= '<article class="arsip-item' . ($image ? '' : ' arsip-item--text') . '"><a href="' . esc_url(get_permalink()) . '">';
+		if ($image) {
+			$html .= '<img src="' . esc_url($image) . '" alt="' . esc_attr(get_the_title()) . '">';
+		}
+		$html .= '<span class="arsip-item__body"><time datetime="' . esc_attr(get_the_date('c')) . '">' . esc_html(smahatma_tanggal_id()) . '</time><h3>' . esc_html(get_the_title()) . '</h3><p>' . esc_html(wp_trim_words($raw, 28, '…')) . '</p></span></a></article>';
 	}
 	$html .= '</div>';
 	wp_reset_postdata();
 	return $html;
 }
+
+function smahatma_info_sekolah_shortcode() {
+	return smahatma_category_posts_html('info-sekolah', '<div class="arsip-kosong"><p>Belum ada pengumuman yang dipublikasikan.</p><p>Tulisan baru akan muncul di sini setelah dipublikasikan pada kategori Info Sekolah.</p></div>');
+}
 add_shortcode('smahatma_info_sekolah', 'smahatma_info_sekolah_shortcode');
+
+function smahatma_berita_arsip_shortcode() {
+	return smahatma_category_posts_html('berita', '<div class="arsip-kosong"><p>Belum ada berita yang dipublikasikan.</p><p>Tulisan baru akan muncul di sini setelah dipublikasikan pada kategori Berita.</p></div>');
+}
+add_shortcode('smahatma_berita_arsip', 'smahatma_berita_arsip_shortcode');
 
 add_filter('get_the_date', function ($the_date, $format, $post) {
 	if (!is_page(52)) {
@@ -2139,26 +2161,64 @@ add_action('wp_footer', function () {
 			font-weight:600;
 			line-height:1.35;
 		}
-		body.page-id-1210 .info-kosong,
-		body.page-id-1210 .info-item a{
-			display:block;
+		body.page-id-1210 .arsip-kosong,
+		body.page-id-109 .arsip-kosong{
 			background:#F4F7FB;
 			border-radius:16px;
 			padding:16px 18px;
 			color:#24344d;
 			font-family:Poppins,sans-serif;
-			text-decoration:none;
 		}
-		body.page-id-1210 .info-kosong p{margin:0 0 8px}
-		body.page-id-1210 .info-kosong p:last-child{margin:0}
-		body.page-id-1210 .info-list{display:grid;gap:12px}
-		body.page-id-1210 .info-item h3{
-			margin:0 0 6px;
+		body.page-id-1210 .arsip-kosong p,
+		body.page-id-109 .arsip-kosong p{margin:0 0 8px}
+		body.page-id-1210 .arsip-kosong p:last-child,
+		body.page-id-109 .arsip-kosong p:last-child{margin:0}
+		body.page-id-1210 .arsip-list,
+		body.page-id-109 .arsip-list{display:grid;gap:14px}
+		body.page-id-1210 .arsip-item a,
+		body.page-id-109 .arsip-item a{
+			display:grid;
+			grid-template-columns:220px 1fr;
+			gap:16px;
+			align-items:center;
+			background:#fff;
+			border:1px solid #E1E8F2;
+			border-radius:16px;
+			overflow:hidden;
+			text-decoration:none;
+			color:#24344d;
+			font-family:Poppins,sans-serif;
+		}
+		body.page-id-1210 .arsip-item img,
+		body.page-id-109 .arsip-item img{
+			width:100%;
+			height:150px;
+			object-fit:cover;
+			display:block;
+		}
+		body.page-id-1210 .arsip-item__body,
+		body.page-id-109 .arsip-item__body{padding:14px 16px 14px 0}
+		body.page-id-1210 .arsip-item--text a,
+		body.page-id-109 .arsip-item--text a{grid-template-columns:1fr}
+		body.page-id-1210 .arsip-item--text .arsip-item__body,
+		body.page-id-109 .arsip-item--text .arsip-item__body{padding:14px 16px}
+		body.page-id-1210 .arsip-item time,
+		body.page-id-109 .arsip-item time{color:#5C6B82;font-size:13px}
+		body.page-id-1210 .arsip-item h3,
+		body.page-id-109 .arsip-item h3{
+			margin:4px 0 6px;
 			color:#0A2540;
 			font-size:18px;
 			line-height:1.35;
 		}
-		body.page-id-1210 .info-item time{color:#5C6B82;font-size:13px}
+		body.page-id-1210 .arsip-item p,
+		body.page-id-109 .arsip-item p{margin:0;color:#5C6B82;font-size:14px;line-height:1.6}
+		@media (max-width:700px){
+			body.page-id-1210 .arsip-item a,
+			body.page-id-109 .arsip-item a{grid-template-columns:1fr}
+			body.page-id-1210 .arsip-item__body,
+			body.page-id-109 .arsip-item__body{padding:0 14px 14px}
+		}
 		body.page-id-52 .elementor-post__avatar{display:none}
 
 		</style>
